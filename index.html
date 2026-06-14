@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="My personal notes on CSS layout — flexbox, grid, positioning, floats and more. Figured I'd make it interactive." />
+  <title>CSS Layout — my notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <nav class="nav-bar">
+      <a href="#top" class="nav-logo">my css notes</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#normal-flow">normal flow</a></li>
+        <li><a href="#flexbox">flexbox</a></li>
+        <li><a href="#grid">grid</a></li>
+        <li><a href="#positioning">positioning</a></li>
+        <li><a href="#floats">floats</a></li>
+        <li><a href="#multicolumn">multi-col</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <p class="hero-eyebrow">studying from MDN →</p>
+      <h1 class="hero-title">CSS Layout</h1>
+      <p class="hero-subtitle">
+        I spent way too many hours confused about why things weren't lining up.
+        So I made this — a little playground for all the layout techniques that
+        finally made it click for me. Poke around, break things, have fun.
+      </p>
+      <div class="hero-tags">
+        <span>normal flow</span>
+        <span>flexbox</span>
+        <span>grid</span>
+        <span>positioning</span>
+        <span>floats</span>
+        <span>multi-col</span>
+      </div>
+      <p class="hero-scroll">↓ scroll down</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. NORMAL FLOW -->
+    <section class="layout-section" id="normal-flow">
+      <div class="section-number">01</div>
+
+      <div class="section-header">
+        <h2>Normal Flow</h2>
+        <span class="section-tag">display: block | inline</span>
+      </div>
+
+      <p class="section-intro">
+        This is just what happens if you don't touch anything. The browser has a default
+        way of stacking things — blocks pile up top to bottom, inline stuff flows left to right
+        like words in a sentence. Kinda obvious once you see it.
+      </p>
+
+      <aside class="sticky-note sticky-note--yellow">
+        💡 Fun gotcha: margins between adjacent block elements <em>collapse</em> into each other.
+        Bit weird the first time you see it.
+      </aside>
+
+      <div class="demo-card" id="demo-normal-flow">
+        <div class="nf-block nf-b1">
+          div — takes up the full width
+          <span class="nf-badge">block</span>
+        </div>
+        <div class="nf-block nf-b2">
+          another div — sits right below it
+          <span class="nf-badge">block</span>
+        </div>
+        <p class="nf-para">
+          A paragraph. Text inside flows inline:
+          <span class="nf-inline">span one</span> and
+          <span class="nf-inline">span two</span>
+          just sit next to each other like words do.
+        </p>
+        <div class="nf-block nf-b3">
+          and another div at the bottom
+          <span class="nf-badge">block</span>
+        </div>
+      </div>
+
+      <ul class="takeaways">
+        <li>blocks stack top → bottom, always</li>
+        <li>inline boxes flow inside the line, like text</li>
+        <li>margins between blocks can collapse — don't panic, it's normal</li>
+      </ul>
+    </section>
+
+    <!-- 2. FLEXBOX -->
+    <section class="layout-section alt-bg" id="flexbox">
+      <div class="section-number">02</div>
+
+      <div class="section-header">
+        <h2>Flexbox</h2>
+        <span class="section-tag">display: flex</span>
+      </div>
+
+      <p class="section-intro">
+        Honestly, flexbox is what I use 80% of the time. It's for one direction — either
+        a row or a column. The mental model that helped me: imagine the items sitting on
+        a rail, and you control how they spread out and align along that rail.
+      </p>
+
+      <aside class="sticky-note sticky-note--blue">
+        🎛 Try tweaking the dropdowns below — the layout updates live.
+        Change <code>justify-content</code> first, that one's the most satisfying.
+      </aside>
+
+      <div class="demo-card" id="demo-flexbox">
+        <div class="controls-row" role="group" aria-label="Flex controls">
+          <div class="ctrl-group">
+            <label for="flex-direction">flex-direction</label>
+            <select id="flex-direction">
+              <option value="row">row</option>
+              <option value="row-reverse">row-reverse</option>
+              <option value="column">column</option>
+              <option value="column-reverse">column-reverse</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="justify-content">justify-content</label>
+            <select id="justify-content">
+              <option value="flex-start">flex-start</option>
+              <option value="flex-end">flex-end</option>
+              <option value="center">center</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="align-items">align-items</label>
+            <select id="align-items">
+              <option value="stretch">stretch</option>
+              <option value="flex-start">flex-start</option>
+              <option value="flex-end">flex-end</option>
+              <option value="center">center</option>
+              <option value="baseline">baseline</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="flex-wrap">flex-wrap</label>
+            <select id="flex-wrap">
+              <option value="nowrap">nowrap</option>
+              <option value="wrap">wrap</option>
+              <option value="wrap-reverse">wrap-reverse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex-demo-container" id="flex-container" aria-label="Flex container demo">
+          <div class="flex-item fi-1">A<br /><small>flex: 1</small></div>
+          <div class="flex-item fi-2">B<br /><small>flex: 2</small></div>
+          <div class="flex-item fi-3">C<br /><small>flex: 1</small></div>
+          <div class="flex-item fi-4">D<br /><small>flex: 1</small></div>
+          <div class="flex-item fi-5">E<br /><small>flex: 1</small></div>
+        </div>
+
+        <pre class="live-code" id="flex-code-display" aria-live="polite"></pre>
+      </div>
+
+      <ul class="takeaways">
+        <li><code>justify-content</code> → main axis (where items go along the row)</li>
+        <li><code>align-items</code> → cross axis (how they sit top-to-bottom in the row)</li>
+        <li><code>flex: 1</code> on children makes them share space equally — super handy</li>
+      </ul>
+    </section>
+
+    <!-- 3. CSS GRID -->
+    <section class="layout-section" id="grid">
+      <div class="section-number">03</div>
+
+      <div class="section-header">
+        <h2>CSS Grid</h2>
+        <span class="section-tag">display: grid</span>
+      </div>
+
+      <p class="section-intro">
+        Grid is for 2D layouts — rows AND columns at the same time. It took me a while
+        to "get it" because it felt more abstract than flexbox. But once it clicked,
+        I stopped fighting my layouts and started just... describing them.
+      </p>
+
+      <aside class="sticky-note sticky-note--green">
+        The <code>fr</code> unit is your best friend here. It means "fraction of whatever
+        space is left". So <code>1fr 2fr 1fr</code> gives you a wide middle column.
+      </aside>
+
+      <div class="demo-card" id="demo-grid">
+        <div class="controls-row" role="group" aria-label="Grid controls">
+          <div class="ctrl-group">
+            <label for="grid-cols">grid-template-columns</label>
+            <select id="grid-cols">
+              <option value="repeat(3, 1fr)">repeat(3, 1fr)</option>
+              <option value="repeat(4, 1fr)">repeat(4, 1fr)</option>
+              <option value="200px 1fr 200px">200px 1fr 200px</option>
+              <option value="repeat(auto-fit, minmax(120px, 1fr))">auto-fit minmax</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="grid-gap">gap</label>
+            <select id="grid-gap">
+              <option value="8px">8px</option>
+              <option value="16px" selected>16px</option>
+              <option value="24px">24px</option>
+              <option value="0px">0px</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-demo-container" id="grid-container" aria-label="Grid container demo">
+          <div class="grid-item gi-header">header <span class="span-note">spans full width</span></div>
+          <div class="grid-item gi-sidebar">sidebar</div>
+          <div class="grid-item gi-main">main content</div>
+          <div class="grid-item gi-aside">aside</div>
+          <div class="grid-item gi-footer">footer <span class="span-note">spans full width</span></div>
+        </div>
+
+        <pre class="live-code" id="grid-code-display" aria-live="polite"></pre>
+      </div>
+
+      <ul class="takeaways">
+        <li><code>fr</code> = "fraction of remaining space" — way better than percentages</li>
+        <li><code>grid-column: 1 / -1</code> spans across all columns (the -1 trick!)</li>
+        <li><code>auto-fit + minmax()</code> is basically magic for responsive design</li>
+      </ul>
+    </section>
+
+    <!-- 4. POSITIONING -->
+    <section class="layout-section alt-bg" id="positioning">
+      <div class="section-number">04</div>
+
+      <div class="section-header">
+        <h2>Positioning</h2>
+        <span class="section-tag">position: static | relative | absolute | sticky</span>
+      </div>
+
+      <p class="section-intro">
+        This one messed me up for a while. The key insight: <code>absolute</code> positioning
+        doesn't mean "relative to the screen" — it means relative to the nearest
+        <em>positioned ancestor</em>. Once I understood that, tooltips and dropdowns
+        stopped flying off into the corner.
+      </p>
+
+      <aside class="sticky-note sticky-note--pink">
+        ⚠️ If your absolutely positioned element is going to the wrong place,
+        check if its parent has <code>position: relative</code> set.
+        Nine times out of ten, that's the fix.
+      </aside>
+
+      <div class="demo-card" id="demo-positioning">
+        <div class="controls-row" role="group" aria-label="Positioning controls">
+          <button class="pos-btn active" data-pos="static" id="btn-static">static</button>
+          <button class="pos-btn" data-pos="relative" id="btn-relative">relative</button>
+          <button class="pos-btn" data-pos="absolute" id="btn-absolute">absolute</button>
+          <button class="pos-btn" data-pos="sticky" id="btn-sticky">sticky</button>
+        </div>
+
+        <div class="pos-demo-area" id="pos-demo-area">
+          <div class="pos-context-box" id="pos-context-box">
+            <span class="pos-box-label">containing block (position: relative)</span>
+            <div class="pos-sibling">sibling above</div>
+            <div class="pos-target" id="pos-target">
+              <span>target element</span>
+            </div>
+            <div class="pos-sibling">sibling below</div>
+          </div>
+        </div>
+
+        <div class="pos-description" id="pos-description" aria-live="polite">
+          <strong>static</strong> — just the normal flow. <code>top/left/right/bottom</code> do literally nothing here.
+        </div>
+      </div>
+
+      <ul class="takeaways">
+        <li><code>relative</code> nudges from where it would normally be, but doesn't affect siblings</li>
+        <li><code>absolute</code> pops out of the flow, latches onto the nearest positioned parent</li>
+        <li><code>sticky</code> is like relative until you scroll past it — then it sticks</li>
+      </ul>
+    </section>
+
+    <!-- 5. FLOATS -->
+    <section class="layout-section" id="floats">
+      <div class="section-number">05</div>
+
+      <div class="section-header">
+        <h2>Floats</h2>
+        <span class="section-tag">float: left | right | none</span>
+      </div>
+
+      <p class="section-intro">
+        Floats are kind of the "old way" — before flexbox and grid existed, people
+        used them to build entire page layouts. These days, use them mainly for what
+        they were originally designed for: wrapping text around an image.
+        Still really useful for that!
+      </p>
+
+      <aside class="sticky-note sticky-note--yellow">
+        🚨 Floats are famously annoying to "clear". The parent container can collapse
+        to zero height if all its children are floated. That's why clearfix exists.
+      </aside>
+
+      <div class="demo-card" id="demo-floats">
+        <div class="controls-row" role="group" aria-label="Float controls">
+          <button class="float-btn active" data-float="none" id="btn-float-none">float: none</button>
+          <button class="float-btn" data-float="left" id="btn-float-left">float: left</button>
+          <button class="float-btn" data-float="right" id="btn-float-right">float: right</button>
+        </div>
+
+        <div class="float-demo-area" id="float-demo-area">
+          <div class="float-img-box" id="float-target-img">
+            <span>photo</span>
+          </div>
+          <p id="float-text">
+            See how the text wraps around the floated photo? That's the classic use case —
+            magazines have been doing this layout trick for centuries, CSS just finally caught up.
+            Float the image left or right and watch the text flow around it naturally.
+            The <code>clear</code> property tells an element to drop below any floats above it.
+          </p>
+          <div class="clearfix" id="float-clearfix"></div>
+          <div class="float-cleared-box" id="float-cleared">
+            ↑ <code>clear: both</code> — this box always sits below the float, no matter what
+          </div>
+        </div>
+      </div>
+
+      <ul class="takeaways">
+        <li>floated elements are removed from normal flow — siblings flow around them</li>
+        <li>the parent container can collapse if everything inside is floated</li>
+        <li>use <code>clear: both</code> or a clearfix hack to push things below floats</li>
+      </ul>
+    </section>
+
+    <!-- 6. MULTI-COLUMN -->
+    <section class="layout-section alt-bg" id="multicolumn">
+      <div class="section-number">06</div>
+
+      <div class="section-header">
+        <h2>Multi-column</h2>
+        <span class="section-tag">column-count | column-width | column-gap</span>
+      </div>
+
+      <p class="section-intro">
+        This one's a bit niche but really cool. You just tell the browser how many columns
+        you want, and it automatically flows your content through them — like a newspaper.
+        The browser figures out all the column breaks. You don't have to do anything clever.
+      </p>
+
+      <div class="demo-card" id="demo-multicolumn">
+        <div class="controls-row" role="group" aria-label="Multi-column controls">
+          <div class="ctrl-group">
+            <label for="col-count">column-count</label>
+            <select id="col-count">
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="col-gap">column-gap</label>
+            <select id="col-gap">
+              <option value="1rem">1rem</option>
+              <option value="2rem" selected>2rem</option>
+              <option value="3rem">3rem</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="col-rule">column-rule</label>
+            <select id="col-rule">
+              <option value="none">none</option>
+              <option value="2px solid #b07d54" selected>solid line</option>
+              <option value="2px dashed #c0a882">dashed</option>
+              <option value="3px double #8a7060">double line</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mcol-demo-area" id="mcol-container">
+          <h3 class="mcol-heading">Layout comes from the web's past</h3>
+          <p>
+            Multi-column layout is basically newspaper columns, but for the web.
+            The browser splits your content automatically — you don't have to think
+            about where the breaks happen. It just works.
+          </p>
+          <p>
+            You can set a fixed <code>column-count</code>, or use
+            <code>column-width</code> to say "make columns at least this wide"
+            and let the browser decide how many fit. Both approaches are valid.
+          </p>
+          <p>
+            The <code>column-rule</code> draws a dividing line between columns —
+            works exactly like a border, with the same shorthand syntax.
+            And <code>column-span: all</code> lets a heading break out and span everything.
+          </p>
+          <p>
+            Great for long articles, footnotes, or any time you want a more
+            editorial, print-like reading experience on the web.
+          </p>
+        </div>
+
+        <pre class="live-code" id="mcol-code-display" aria-live="polite"></pre>
+      </div>
+
+      <ul class="takeaways">
+        <li>browser handles all the column breaks automatically — very low effort</li>
+        <li><code>column-width</code> lets you set a minimum; the browser decides the count</li>
+        <li><code>column-span: all</code> lets headings stretch across every column</li>
+      </ul>
+    </section>
+
+    <!-- QUICK REFERENCE -->
+    <section class="layout-section ref-section" id="summary">
+      <h2 class="ref-heading">quick reference</h2>
+      <p class="section-intro" style="max-width: 500px; margin: 0 auto 2.5rem;">
+        All six in one place — so I don't have to keep Googling which one I need.
+      </p>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <div class="ref-num">01</div>
+          <h3>Normal Flow</h3>
+          <p>What you get for free. Blocks stack, inline stuff flows.</p>
+          <code>display: block | inline</code>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">02</div>
+          <h3>Flexbox</h3>
+          <p>One direction at a time. Great for navbars, card rows, centering things.</p>
+          <code>display: flex</code>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">03</div>
+          <h3>CSS Grid</h3>
+          <p>Both directions. Rows and columns together. Full page layouts.</p>
+          <code>display: grid</code>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">04</div>
+          <h3>Positioning</h3>
+          <p>Precise placement. Tooltips, modals, sticky headers.</p>
+          <code>position: absolute</code>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">05</div>
+          <h3>Floats</h3>
+          <p>Old school, but still the best for text-wraps-around-image.</p>
+          <code>float: left | right</code>
+        </div>
+        <div class="ref-card">
+          <div class="ref-num">06</div>
+          <h3>Multi-column</h3>
+          <p>Newspaper columns. The browser handles all the hard parts.</p>
+          <code>column-count: N</code>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        Made while working through the
+        <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout" target="_blank" rel="noopener noreferrer">MDN CSS Layout docs</a>.
+        Highly recommend reading the original.
+      </p>
+      <p class="footer-small">still learning, always will be ✌️</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
